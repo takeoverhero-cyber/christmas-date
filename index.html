@@ -141,9 +141,55 @@
   }
   .del-btn { background: none; border: none; color: #94a3b8; font-size: 0.8rem; cursor: pointer; padding: 2px 6px; }
   footer { text-align: center; margin-top: 28px; font-size: 0.84rem; color: #b45309; font-weight: bold; }
+
+ /* オープニング・メリークリスマス演出 */
+  .xmas-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 20px; cursor: pointer;
+    animation: overlayFadeOut 0.7s ease 2.8s forwards;
+  }
+  .xmas-bounce-text {
+    font-size: 2.1rem; font-weight: 900; line-height: 1.3;
+    background: linear-gradient(135deg, #fffbeb 0%, #fde68a 40%, #fda4af 80%, #ffffff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.85)) drop-shadow(0 4px 10px rgba(225, 29, 72, 0.7));
+    animation: dropAndBounce 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards, shimmer 1.5s infinite alternate;
+  }
+  .xmas-sub-text {
+    margin-top: 12px; font-size: 0.95rem; font-weight: bold; color: #fef3c7;
+    letter-spacing: 0.08em; opacity: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    animation: subFadeIn 0.6s ease 0.8s forwards;
+  }
+  @keyframes dropAndBounce {
+    0%   { opacity: 0; transform: translateY(-55vh) scale(0.7); }
+    55%  { opacity: 1; transform: translateY(18px) scale(1.06); }
+    75%  { transform: translateY(-12px) scale(0.98); }
+    90%  { transform: translateY(5px) scale(1.01); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes shimmer {
+    0%   { filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.7)) drop-shadow(0 2px 8px rgba(225, 29, 72, 0.5)); }
+    100% { filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)) drop-shadow(0 4px 16px rgba(244, 63, 94, 0.9)); }
+  }
+  @keyframes subFadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes overlayFadeOut {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+  }
+
 </style>
 </head>
 <body>
+ <div class="xmas-overlay" id="xmas-overlay" onclick="this.style.display='none'">
+  <div class="xmas-bounce-text">🎄 Merry<br>Christmas! ✨</div>
+  <div class="xmas-sub-text">2026.12.05 TOKYO DATE</div>
+</div>
+ 
 <div class="sparkle-bg" id="bg"></div>
 <div class="wrap">
   <header>
@@ -429,6 +475,10 @@
     el.style.animationDelay = (Math.random() * 6) + 's';
     bg.appendChild(el);
   }
+   setTimeout(() => {
+    const ov = document.getElementById('xmas-overlay');
+    if (ov) ov.style.display = 'none';
+  }, 3500);
 </script>
 </body>
 </html>
