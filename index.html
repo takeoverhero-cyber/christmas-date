@@ -9,12 +9,8 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
     background: linear-gradient(180deg, #fff1f2 0%, #fffbeb 40%, #ffffff 100%);
-    color: #334155;
-    line-height: 1.6;
-    padding: 20px 16px 60px;
-    max-width: 560px;
-    margin: 0 auto;
-    overflow-x: hidden;
+    color: #334155; line-height: 1.6; padding: 20px 16px 70px;
+    max-width: 560px; margin: 0 auto; overflow-x: hidden;
   }
   .sparkle-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .particle { position: absolute; top: -20px; animation: fall linear infinite; }
@@ -23,7 +19,7 @@
   header {
     text-align: center; padding: 24px 16px; background: #fff;
     border: 2px solid #fecdd3; border-radius: 24px;
-    box-shadow: 0 8px 24px rgba(225, 29, 72, 0.08); margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(225, 29, 72, 0.08); margin-bottom: 16px;
   }
   .tag {
     display: inline-block; font-size: 0.75rem; font-weight: bold; color: #e11d48;
@@ -32,6 +28,16 @@
   }
   header h1 { font-size: 1.4rem; color: #1e293b; margin-bottom: 4px; }
   header p { font-size: 0.82rem; color: #64748b; }
+
+  /* カウントダウンバナー */
+  .countdown-box {
+    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 60%, #fb7185 100%);
+    color: #fff; text-align: center; padding: 14px 12px; border-radius: 18px;
+    margin-bottom: 20px; box-shadow: 0 6px 18px rgba(225, 29, 72, 0.25);
+  }
+  .cd-label { font-size: 0.76rem; opacity: 0.95; margin-bottom: 2px; font-weight: bold; }
+  .cd-timer { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; }
+
   .sec-title {
     font-size: 1.02rem; font-weight: bold; margin: 24px 0 12px;
     display: flex; justify-content: space-between; align-items: center; color: #1e293b;
@@ -64,12 +70,24 @@
   .dot.free { background: #15803d; border-color: #dcfce7; }
   .dot.train { background: #f59e0b; border-color: #fef3c7; }
 
-  /* タップ開閉カード */
+  /* タップ開閉＆NOWハイライト */
   details.event {
     background: #fff; border: 1px solid #f1e8e8; border-radius: 18px;
-    padding: 14px 16px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    padding: 14px 16px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); transition: all 0.3s;
   }
-  details.event[open] { border-color: #fda4af; box-shadow: 0 6px 18px rgba(225, 29, 72, 0.08); }
+  details.event[open] { border-color: #fda4af; }
+  details.event.is-now {
+    border: 2px solid #f59e0b; background: #fffdf5;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.3);
+  }
+  .now-tag {
+    display: none; font-size: 0.7rem; font-weight: 800; color: #fff;
+    background: linear-gradient(90deg, #f59e0b, #e11d48); padding: 2px 8px;
+    border-radius: 999px; margin-left: 6px; animation: pulse 1.5s infinite;
+  }
+  details.event.is-now .now-tag { display: inline-block; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
   summary { list-style: none; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
   .ev-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
@@ -99,6 +117,29 @@
     background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
     padding: 8px 12px; font-size: 0.78rem; color: #475569;
   }
+
+  /* 割り勘計算機 */
+  .calc-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .calc-row { display: flex; gap: 6px; }
+  .calc-input {
+    padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px;
+    font-size: 0.85rem; width: 100%; background: #f8fafc;
+  }
+  .calc-btn {
+    background: #e11d48; color: #fff; border: none; border-radius: 10px;
+    padding: 9px 14px; font-weight: bold; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
+  }
+  .calc-result {
+    background: #fff1f2; border: 1px dashed #fda4af; border-radius: 12px;
+    padding: 10px 12px; text-align: center; font-size: 0.88rem; color: #9f1239; font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .exp-list { list-style: none; font-size: 0.82rem; }
+  .exp-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; border-bottom: 1px dashed #e2e8f0;
+  }
+  .del-btn { background: none; border: none; color: #94a3b8; font-size: 0.8rem; cursor: pointer; padding: 2px 6px; }
   footer { text-align: center; margin-top: 28px; font-size: 0.84rem; color: #b45309; font-weight: bold; }
 </style>
 </head>
@@ -111,9 +152,14 @@
     <p>銀座レザークラフト ＆ 芝公園マーケット</p>
   </header>
 
+  <div class="countdown-box" id="cd-box">
+    <div class="cd-label" id="cd-label">🎄 クリスマスデート出発まであと…</div>
+    <div class="cd-timer" id="cd-timer">計算中...</div>
+  </div>
+
   <div class="sec-title"><span>✅ 事前予約・持ち物チェック</span></div>
   <div class="card" id="checklist">
-    <label class="check-item"><input type="checkbox" data-id="r1"><span><strong>JR特急 往復</strong>（行き かいじ14号 09:49甲府発 ／ 帰り あずさ53号 20:00新宿発）</span></label>
+    <label class="check-item"><input type="checkbox" data-id="r1"><span><strong>JR特急 往復</strong>（行き かいじ14号 09:49甲府発 ／ 帰り あずさ55号 21:00新宿発）</span></label>
     <label class="check-item"><input type="checkbox" data-id="r2"><span><strong>RIGOLETTO KITCHEN 銀座</strong>（12:00〜 ランチ／※完全キャッシュレス）</span></label>
     <label class="check-item"><input type="checkbox" data-id="r3"><span><strong>ゆう工房 東京銀座教室</strong>（14:30〜 革小物体験／14:25集合）</span></label>
     <label class="check-item"><input type="checkbox" data-id="r4"><span><strong>芝公園クリスマスマーケット</strong>（16:30〜入場枠チケット）</span></label>
@@ -129,9 +175,9 @@
   <div class="timeline">
     <div class="tl-item">
       <div class="dot train"></div>
-      <details class="event">
+      <details class="event" data-start="09:49" data-end="11:59">
         <summary>
-          <div class="ev-top"><div><span class="t-main">09:49</span><span class="t-sub">〜 11:27</span></div><span class="badge b-rec">座席指定推奨 ▼</span></div>
+          <div class="ev-top"><div><span class="t-main">09:49</span><span class="t-sub">〜 11:27</span><span class="now-tag">✨ NOW!</span></div><span class="badge b-rec">座席指定推奨 ▼</span></div>
           <div class="ev-title">🚆 甲府駅 出発 → 新宿駅 到着</div>
           <div class="ev-desc">特急かいじ14号で新宿へ。丸ノ内線で銀座駅へ移動。</div>
         </summary>
@@ -145,9 +191,9 @@
 
     <div class="tl-item">
       <div class="dot"></div>
-      <details class="event">
+      <details class="event" data-start="12:00" data-end="13:15">
         <summary>
-          <div class="ev-top"><div><span class="t-main">12:00</span><span class="t-sub">〜 13:15</span></div><span class="badge b-req">予約軸① ▼</span></div>
+          <div class="ev-top"><div><span class="t-main">12:00</span><span class="t-sub">〜 13:15</span><span class="now-tag">✨ NOW!</span></div><span class="badge b-req">予約軸① ▼</span></div>
           <div class="ev-title">🍕 ランチ：RIGOLETTO KITCHEN 銀座</div>
           <div class="ev-desc">開放的なキッチンでスパニッシュ＆イタリアン。</div>
         </summary>
@@ -156,55 +202,19 @@
           <p><span class="lbl">ポイント</span>ピザやパスタをシェア！<strong>完全キャッシュレス（現金不可）</strong>なので注意。</p>
           <p><span class="lbl">予算</span>1人あたり 約2,500〜3,500円</p>
           <div class="btn-group">
-            <a class="map-btn" href="https://maps.app.goo.gl/VQiTeHMPNe1LxuoY6" target="_blank">📍 Googleマップを開く</a>
+            <a class="map-btn" href=”https://maps.app.goo.gl/bDAgrkU7KeVZxVwY6" target="_blank">📍 Googleマップ</a>
           </div>
         </div>
       </details>
     </div>
 
     <div class="tl-item">
-      <div class="dot free"></div>
-      <details class="event">
-        <summary>
-          <div class="ev-top"><div><span class="t-main">13:15</span><span class="t-sub">〜 14:20</span></div><span class="badge b-free">フリー枠 ▼</span></div>
-          <div class="ev-title">🛍️ 銀座・有楽町 ウィンドウショッピング</div>
-          <div class="ev-desc">体験の時間まで周辺の雑貨やアパレルを散策。</div>
-        </summary>
-        <div class="detail">
-          <p><span class="lbl">おすすめ</span>銀座ロフト、伊東屋、東急プラザ銀座、ユニクロ銀座店などが徒歩圏内！</p>
-          <p><span class="lbl">ポイント</span>14:20頃には銀座8丁目へ戻り始めると安心です。</p>
-        </div>
-      </details>
-    </div>
 
-    <div class="tl-item">
+         <div class="tl-item">
       <div class="dot"></div>
-      <details class="event">
+      <details class="event" data-start="16:30" data-end="18:14">
         <summary>
-          <div class="ev-top"><div><span class="t-main">14:30</span><span class="t-sub">〜 16:00</span></div><span class="badge b-req">予約軸② ▼</span></div>
-          <div class="ev-title">👜 体験：ゆう工房 東京銀座教室</div>
-          <div class="ev-desc">刻印打ちや染色でオリジナル革小物を制作！</div>
-        </summary>
-        <div class="detail">
-          <p><span class="lbl">場所</span>中央区銀座8-4-25 もりくま11ビル 2F（ランチから徒歩2分）</p>
-          <p><span class="lbl">ポイント</span><strong>14:25集合！</strong>レザーバングルやキーホルダー等に刻印・染色して当日持ち帰り。</p>
-          <p><span class="lbl">予算</span>1人あたり 約4,580円〜</p>
-          <div class="btn-group">
-            <a class="map-btn" href="https://maps.app.goo.gl/PddVTU7spzFjwZ767" target="_blank">📍 Googleマップを開く</a>
-          </div>
-        </div>
-      </details>
-    </div>
-
-    <div class="tl-item">
-      <div class="transit"><strong>16:00〜16:30</strong> 🚇 都営三田線「内幸町駅」→「御成門駅」（約2分）A6出口すぐ</div>
-    </div>
-
-       <div class="tl-item">
-      <div class="dot"></div>
-      <details class="event">
-        <summary>
-          <div class="ev-top"><div><span class="t-main">16:30</span><span class="t-sub">〜 18:10</span></div><span class="badge b-req">予約軸③ ▼</span></div>
+          <div class="ev-top"><div><span class="t-main">16:30</span><span class="t-sub">〜 18:10</span><span class="now-tag">✨ NOW!</span></div><span class="badge b-req">予約軸③ ▼</span></div>
           <div class="ev-title">🎄 東京クリスマスマーケット2026 in 芝公園</div>
           <div class="ev-desc">マジックアワーの絶景とグリューワイン＆ドイツ料理！</div>
         </summary>
@@ -213,7 +223,8 @@
           <p><span class="lbl">ポイント</span>17時以降の混雑ピーク前に入場！先に席を確保して限定マグカップで乾杯。</p>
           <p><span class="lbl">予算</span>入場料 1,500円 ＋ 飲食・雑貨 約3,000〜5,000円</p>
           <div class="btn-group">
-            <a class="map-btn" href="https://maps.app.goo.gl/KEEvStBHDUFozGhx8" target="_blank">📍 芝公園会場を開く</a>
+            <a class="map-btn" href=”https://maps.app.goo.gl/zQB4XVA6uMNVzL568" target="_blank">📍 Googleマップ</a>
+            <a class="map-btn" style="background:#b45309;" href="https://tokyochristmas.net/shiba/" target="_blank">🌐 公式サイト</a>
           </div>
         </div>
       </details>
@@ -221,67 +232,168 @@
 
     <div class="tl-item">
       <div class="dot free"></div>
-      <details class="event">
+      <details class="event" data-start="18:15" data-end="19:29">
         <summary>
-          <div class="ev-top"><div><span class="t-main">18:10</span><span class="t-sub">〜 19:05</span></div><span class="badge b-free">イルミ散歩 ▼</span></div>
+          <div class="ev-top"><div><span class="t-main">18:15</span><span class="t-sub">〜 19:30</span><span class="now-tag">✨ NOW!</span></div><span class="badge b-free">ゆったりイルミ ▼</span></div>
           <div class="ev-title">🗼 東京タワー → 麻布台ヒルズ 縦断イルミ</div>
-          <div class="ev-desc">迫力のタワー夜景と洗練された麻布台ヒルズを良いとこ取り！</div>
+          <div class="ev-desc">21:00発にしたから実現！焦らず2大イルミを満喫。</div>
         </summary>
         <div class="detail">
-          <p><span class="lbl">前半</span><strong>18:15〜18:35 東京タワー足元：</strong>増上寺横を抜け、正面広場の巨大ツリー＆夜景を撮影（徒歩約5分）。</p>
-          <p><span class="lbl">後半</span><strong>18:45〜19:05 麻布台ヒルズ：</strong>坂を下って徒歩約8分。中央広場「クリスマスヒルズ」のシャンパンゴールドのイルミへ！</p>
+          <p><span class="lbl">前半</span><strong>18:15〜18:40 東京タワー足元：</strong>増上寺横を抜け、正面広場の巨大ツリー＆夜景をゆっくり撮影（徒歩約5分）。</p>
+          <p><span class="lbl">後半</span><strong>18:45〜19:30 麻布台ヒルズ：</strong>坂を下って徒歩約8分。中央広場「クリスマスヒルズ」のイルミや雑貨店を堪能！</p>
           <div class="btn-group">
-            <a class="map-btn" href="https://maps.app.goo.gl/nQH2t1dzXYtA4UKb8" target="_blank">🗼 東京タワー</a>
-            <a class="map-btn" href="https://maps.app.goo.gl/aVUxt729wuvitbUs9" target="_blank">✨ 麻布台ヒルズ</a>
+            <a class="map-btn" href="https://maps.app.goo.gl/HZeHASDWjaCfYCcZ8?g_st=ac" target="_blank">🗼 東京タワー</a>
+            <a class="map-btn" href="https://maps.app.goo.gl/vc2qgMLuZb5w12Fv7?g_st=ac" target="_blank">✨ 麻布台ヒルズ</a>
           </div>
         </div>
       </details>
     </div>
 
     <div class="tl-item">
-      <div class="transit"><strong>19:05〜19:40</strong> 🚇 日比谷線「神谷町駅」→六本木乗換→大江戸線「新宿駅」へ</div>
-    </div>
-
-    <div class="tl-item">
       <div class="dot free"></div>
-      <details class="event">
+      <details class="event" data-start="19:30" data-end="20:59">
         <summary>
-          <div class="ev-top"><div><span class="t-main">19:40</span><span class="t-sub">〜 19:55</span></div><span class="badge b-free">小腹満たし ▼</span></div>
-          <div class="ev-title">🍱 新宿駅ナカでお弁当・軽食を購入</div>
-          <div class="ev-desc">改札内の人気デパ地下グルメを買い込んで帰りの特急へ！</div>
+          <div class="ev-top"><div><span class="t-main">19:30</span><span class="t-sub">〜 20:45</span><span class="now-tag">✨ NOW!</span></div><span class="badge b-free">カフェ・軽食 ▼</span></div>
+          <div class="ev-title">☕ カフェ休憩 ＆ 新宿駅へ移動</div>
+          <div class="ev-desc">寒い屋外のあとに温かいカフェや軽食でほっこり一息！</div>
         </summary>
         <div class="detail">
-          <p><span class="lbl">おすすめ</span>JR改札内の<strong>「イイトルミネ（B1）」</strong>や<strong>「ニュウマン（2F）」</strong>でお弁当・おむすび・フルーツサンドなどを調達！</p>
-          <p><span class="lbl">予算</span>1人あたり 約1,000〜1,500円</p>
+          <p><span class="lbl">案①</span><strong>麻布台ヒルズで休憩：</strong>館内のカフェ（ペリカンカフェ等・20時頃まで）で温まってから、20:15頃に神谷町駅→六本木乗換→新宿駅へ。</p>
+          <p><span class="lbl">案②</span><strong>新宿へ移動してカフェ：</strong>19:30頃に神谷町駅を出発（20:00頃新宿着）。ルミネやニュウマン内のカフェで発車までゆっくり！</p>
         </div>
       </details>
     </div>
 
     <div class="tl-item">
       <div class="dot train"></div>
-      <details class="event">
+      <details class="event" data-start="21:00" data-end="22:36">
         <summary>
-          <div class="ev-top"><div><span class="t-main">20:00</span><span class="t-sub">〜 21:31</span></div><span class="badge b-rec">座席指定推奨 ▼</span></div>
+          <div class="ev-top"><div><span class="t-main">21:00</span><span class="t-sub">〜 22:36</span><span class="now-tag">✨ NOW!</span></div><span class="badge b-rec">座席指定推奨 ▼</span></div>
           <div class="ev-title">🚆 新宿駅 出発 → 甲府駅 到着</div>
-          <div class="ev-desc">特急あずさ53号で帰宅。車内で軽食を食べながら余韻タイム！</div>
+          <div class="ev-desc">特急あずさ55号で帰宅。1日の思い出を語りながら余韻タイム！</div>
         </summary>
         <div class="detail">
-          <p><span class="lbl">ポイント</span>JR新宿駅 9・10番線ホーム発。温かい車内で軽食を楽しみながら1日を振り返ろう！</p>
+          <p><span class="lbl">ポイント</span>JR新宿駅 9・10番線ホーム発。お土産や飲み物を買ってゆったり乗車しよう！</p>
           <p><span class="lbl">予算</span>特急＋乗車券 約3,400〜4,090円</p>
         </div>
       </details>
     </div>
   </div>
 
+  <div class="sec-title"><span>💰 デートお会計・割り勘メモ</span></div>
+  <div class="card">
+    <div class="calc-form">
+      <div class="calc-row">
+        <input type="text" id="exp-name" class="calc-input" placeholder="項目（例：ランチ、グリューワイン）">
+      </div>
+      <div class="calc-row">
+        <input type="number" id="exp-amount" class="calc-input" placeholder="金額（円）">
+        <select id="exp-payer" class="calc-input" style="max-width:110px;">
+          <option value="me">自分払</option>
+          <option value="partner">相手払</option>
+        </select>
+        <button class="calc-btn" onclick="addExpense()">追加</button>
+      </div>
+    </div>
+    <div class="calc-result" id="calc-summary">合計 0円（まだ入力はありません）</div>
+    <ul class="exp-list" id="exp-list"></ul>
+    <p class="note">※入力した金額はブラウザに自動保存されます</p>
+  </div>
+
   <footer>✨ Merry Christmas & Have a wonderful date! ✨</footer>
 </div>
 
+
 <script>
+  // 1. カウントダウン＆NOWハイライト
+  const targetDate = new Date('2026-12-05T09:49:00+09:00');
+  function updateTimeFeatures() {
+    const now = new Date();
+    const diff = targetDate - now;
+    const labelEl = document.getElementById('cd-label');
+    const timerEl = document.getElementById('cd-timer');
+
+    if (diff > 0) {
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      labelEl.textContent = '🎄 クリスマスデート出発まであと…';
+      timerEl.textContent = `${d}日 ${h}時間 ${m}分 ${s}秒 ✨`;
+    } else if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 5) {
+      labelEl.textContent = '🎅 TODAY IS THE DAY! 🎄';
+      timerEl.textContent = '✨ 素敵なクリスマスデートを！ ✨';
+      const curMins = now.getHours() * 60 + now.getMinutes();
+      document.querySelectorAll('details.event').forEach(el => {
+        const [sh, sm] = el.dataset.start.split(':').map(Number);
+        const [eh, em] = el.dataset.end.split(':').map(Number);
+        if (curMins >= sh * 60 + sm && curMins <= eh * 60 + em) {
+          el.classList.add('is-now');
+        } else {
+          el.classList.remove('is-now');
+        }
+      });
+    } else {
+      labelEl.textContent = '🎄 2026.12.05 TOKYO DATE';
+      timerEl.textContent = '✨ Memories Forever ✨';
+    }
+  }
+  setInterval(updateTimeFeatures, 1000);
+  updateTimeFeatures();
+
+  // 2. チェックリスト保存
   document.querySelectorAll('#checklist input').forEach(b => {
     const k = 'xmas_' + b.dataset.id;
     if (localStorage.getItem(k) === 'true') { b.checked = true; b.parentElement.classList.add('done'); }
     b.addEventListener('change', () => { localStorage.setItem(k, b.checked); b.parentElement.classList.toggle('done', b.checked); });
   });
+
+  // 3. 割り勘計算機
+  let expenses = JSON.parse(localStorage.getItem('xmas_expenses') || '[]');
+  function renderExpenses() {
+    const list = document.getElementById('exp-list');
+    const summary = document.getElementById('calc-summary');
+    list.innerHTML = '';
+    let meTotal = 0, partnerTotal = 0;
+    expenses.forEach((item, idx) => {
+      if (item.payer === 'me') meTotal += item.amount;
+      else partnerTotal += item.amount;
+      const li = document.createElement('li');
+      li.className = 'exp-item';
+      li.innerHTML = `<span>${item.payer === 'me' ? '🟦自分' : '🟥相手'}：${item.name}</span><span><strong>${item.amount.toLocaleString()}円</strong><button class="del-btn" onclick="delExpense(${idx})">✕</button></span>`;
+      list.appendChild(li);
+    });
+    const total = meTotal + partnerTotal;
+    if (total === 0) {
+      summary.textContent = '合計 0円（まだ入力はありません）';
+    } else {
+      const half = Math.round(total / 2);
+      const diff = meTotal - half;
+      let msg = `合計 ${total.toLocaleString()}円（1人 ${half.toLocaleString()}円）<br>`;
+      if (diff > 0) msg += `👉 相手から自分へ <strong>${diff.toLocaleString()}円</strong> 渡すとピッタリ！`;
+      else if (diff < 0) msg += `👉 自分から相手へ <strong>${Math.abs(diff).toLocaleString()}円</strong> 渡すとピッタリ！`;
+      else msg += `👉 ちょうど半々（精算不要）です！`;
+      summary.innerHTML = msg;
+    }
+    localStorage.setItem('xmas_expenses', JSON.stringify(expenses));
+  }
+  function addExpense() {
+    const name = document.getElementById('exp-name').value.trim() || 'お会計';
+    const amount = parseInt(document.getElementById('exp-amount').value, 10);
+    const payer = document.getElementById('exp-payer').value;
+    if (!amount || amount <= 0) return;
+    expenses.push({ name, amount, payer });
+    document.getElementById('exp-name').value = '';
+    document.getElementById('exp-amount').value = '';
+    renderExpenses();
+  }
+  function delExpense(idx) {
+    expenses.splice(idx, 1);
+    renderExpenses();
+  }
+  renderExpenses();
+
+  // 4. キラキラ背景
   const bg = document.getElementById('bg');
   const ic = ['❄️', '✨', '✦', '⋆', '✧'];
   const cl = ['#fda4af', '#fcd34d', '#f59e0b', '#fb7185', '#bae6fd'];
