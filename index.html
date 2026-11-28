@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>12.5 Christmas Date 🎄✨</title>
+ <link rel="stylesheet" href="https://unpkg.com"/>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -289,6 +290,19 @@
     <label class="check-item"><input type="checkbox" data-id="r4"><span><strong>芝公園クリスマスマーケット</strong>（16:30〜入場枠チケット）</span></label>
     <label class="check-item"><input type="checkbox" data-id="r5"><span><strong>持ち物</strong>（クレカ/IC・カイロ・手袋・モバイルバッテリー・エコバッグ）</span></label>
     <p class="note">※チェックはこのスマホに自動保存されます</p>
+  </div>
+
+  <div class="sec-title">
+    <span>🗺️ 本日のデートマップ</span>
+    <span class="sec-sub">ピンをタップで詳細</span>
+  </div>
+  <div class="card" style="padding:12px;">
+    <div style="display:flex; gap:6px; margin-bottom:8px;">
+      <button onclick="focusMap('all')" style="flex:1; padding:5px; border:none; border-radius:8px; background:#ffe4e6; color:#e11d48; font-weight:bold; font-size:0.75rem; cursor:pointer;">全体を見る</button>
+      <button onclick="focusMap('ginza')" style="flex:1; padding:5px; border:none; border-radius:8px; background:#fef3c7; color:#b45309; font-weight:bold; font-size:0.75rem; cursor:pointer;">銀座エリア</button>
+      <button onclick="focusMap('shiba')" style="flex:1; padding:5px; border:none; border-radius:8px; background:#dcfce7; color:#15803d; font-weight:bold; font-size:0.75rem; cursor:pointer;">芝公園・イルミ</button>
+    </div>
+    <div id="date-map" style="height:260px; width:100%; border-radius:14px; z-index:1;"></div>
   </div>
 
   <div class="sec-title">
@@ -669,6 +683,37 @@
     requestAnimationFrame(frame);
   })();
 
+</script>
+ <script src="https://unpkg.com"></script>
+<script>
+  const spots = [
+    { name: '12:00 RIGOLETTO KITCHEN 銀座', icon: '🍕', lat: 35.6693, lng: 139.7595 },
+    { name: '14:30 ゆう工房 東京銀座教室', icon: '👜', lat: 35.6686, lng: 139.7599 },
+    { name: '16:30 芝公園クリスマスマーケット', icon: '🎄', lat: 35.6562, lng: 139.7495 },
+    { name: '18:15 東京タワー ウィンターファンタジー', icon: '🗼', lat: 35.6586, lng: 139.7454 },
+    { name: '18:45 麻布台ヒルズ クリスマスヒルズ', icon: '✨', lat: 35.6607, lng: 139.7418 }
+  ];
+  const map = L.map('date-map', { scrollWheelZoom: false }).setView([35.6635, 139.7515], 14);
+  L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  const latlngs = [];
+  spots.forEach(s => {
+    latlngs.push([s.lat, s.lng]);
+    const customIcon = L.divIcon({
+      html: `<div style="font-size:22px; background:#fff; border:2px solid #e11d48; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,0.2);">${s.icon}</div>`,
+      className: '', iconSize:, iconAnchor: [17, 17]
+    });
+    L.marker([s.lat, s.lng], { icon: customIcon }).addTo(map).bindPopup(`<strong>${s.name}</strong>`);
+  });
+  L.polyline(latlngs, { color: '#e11d48', weight: 3, dashArray: '6, 8', opacity: 0.7 }).addTo(map);
+
+  function focusMap(area) {
+    if (area === 'ginza') map.setView([35.6689, 139.7597], 16);
+    else if (area === 'shiba') map.setView([35.6585, 139.7455], 15);
+    else map.setView([35.6635, 139.7515], 14);
+  }
 </script>
 </body>
 </html>
