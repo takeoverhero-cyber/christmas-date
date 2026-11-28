@@ -203,7 +203,7 @@
 </style>
 </head>
 <body>
-<div class="xmas-overlay" id="xmas-overlay" onclick="this.style.display='none'">
+<div class="xmas-overlay" id="xmas-overlay" onclick="closeOverlay()">
   <div class="ornament-stage">
        <svg class="ornament-svg" viewBox="0 0 400 750">
       <defs>
@@ -570,9 +570,15 @@
       p.style.animationDelay = (Math.random() * 1.5) + 's';
       ov.appendChild(p);
     }
+        window.closeOverlay = function() {
+      ov.style.transition = 'opacity 0.6s ease';
+      ov.style.opacity = '0';
+      setTimeout(() => { ov.style.display = 'none'; }, 600);
+    };
     setTimeout(() => {
       ov.style.display = 'none';
-    }, 4000);
+    }, 4700);
+
   }
 
    // 6. 節ごとにしなる多関節チェーンの物理アニメーション
