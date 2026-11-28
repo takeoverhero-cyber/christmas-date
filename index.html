@@ -308,9 +308,9 @@
       </div>
       <div class="calc-row">
         <input type="number" id="exp-amount" class="calc-input" placeholder="金額（円）">
-        <select id="exp-payer" class="calc-input" style="max-width:110px;">
-          <option value="me">自分払</option>
-          <option value="partner">相手払</option>
+                <select id="exp-payer" class="calc-input" style="max-width:115px;">
+          <option value="mayu">まゆ払</option>
+          <option value="takehiro">たけひろ払</option>
         </select>
         <button class="calc-btn" onclick="addExpense()">追加</button>
       </div>
@@ -368,30 +368,30 @@
     b.addEventListener('change', () => { localStorage.setItem(k, b.checked); b.parentElement.classList.toggle('done', b.checked); });
   });
 
-  // 3. 割り勘計算機
+    // 3. 割り勘計算機
   let expenses = JSON.parse(localStorage.getItem('xmas_expenses') || '[]');
   function renderExpenses() {
     const list = document.getElementById('exp-list');
     const summary = document.getElementById('calc-summary');
     list.innerHTML = '';
-    let meTotal = 0, partnerTotal = 0;
+    let mayuTotal = 0, takehiroTotal = 0;
     expenses.forEach((item, idx) => {
-      if (item.payer === 'me') meTotal += item.amount;
-      else partnerTotal += item.amount;
+      if (item.payer === 'mayu') mayuTotal += item.amount;
+      else takehiroTotal += item.amount;
       const li = document.createElement('li');
       li.className = 'exp-item';
-      li.innerHTML = `<span>${item.payer === 'me' ? '🟦自分' : '🟥相手'}：${item.name}</span><span><strong>${item.amount.toLocaleString()}円</strong><button class="del-btn" onclick="delExpense(${idx})">✕</button></span>`;
+      li.innerHTML = `<span>${item.payer === 'mayu' ? '🟥まゆ' : '🟦たけひろ'}：${item.name}</span><span><strong>${item.amount.toLocaleString()}円</strong><button class="del-btn" onclick="delExpense(${idx})">✕</button></span>`;
       list.appendChild(li);
     });
-    const total = meTotal + partnerTotal;
+    const total = mayuTotal + takehiroTotal;
     if (total === 0) {
       summary.textContent = '合計 0円（まだ入力はありません）';
     } else {
       const half = Math.round(total / 2);
-      const diff = meTotal - half;
+      const diff = mayuTotal - half;
       let msg = `合計 ${total.toLocaleString()}円（1人 ${half.toLocaleString()}円）<br>`;
-      if (diff > 0) msg += `👉 相手から自分へ <strong>${diff.toLocaleString()}円</strong> 渡すとピッタリ！`;
-      else if (diff < 0) msg += `👉 自分から相手へ <strong>${Math.abs(diff).toLocaleString()}円</strong> 渡すとピッタリ！`;
+      if (diff > 0) msg += `👉 たけひろ → まゆへ <strong>${diff.toLocaleString()}円</strong> 渡すとピッタリ！`;
+      else if (diff < 0) msg += `👉 まゆ → たけひろへ <strong>${Math.abs(diff).toLocaleString()}円</strong> 渡すとピッタリ！`;
       else msg += `👉 ちょうど半々（精算不要）です！`;
       summary.innerHTML = msg;
     }
@@ -412,6 +412,7 @@
     renderExpenses();
   }
   renderExpenses();
+
 
   // 4. キラキラ背景
   const bg = document.getElementById('bg');
