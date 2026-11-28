@@ -205,7 +205,7 @@
 <body>
 <div class="xmas-overlay" id="xmas-overlay" onclick="this.style.display='none'">
   <div class="ornament-stage">
-    <svg class="ornament-svg" viewBox="0 0 400 750" xmlns="http://w3.org">
+       <svg class="ornament-svg" viewBox="0 0 400 750">
       <defs>
         <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#fffbeb"/>
@@ -584,7 +584,7 @@
 
     const linksCount = 26; // 天井のはるか上まで届く26個の鎖の節
     const linkStep = 23;
-    const svgNS = 'http://w3.org';
+    const svgNS = chainL.namespaceURI;
 
     function createLinks(container) {
       const arr = [];
