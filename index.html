@@ -142,7 +142,7 @@
   .del-btn { background: none; border: none; color: #94a3b8; font-size: 0.8rem; cursor: pointer; padding: 2px 6px; }
   footer { text-align: center; margin-top: 28px; font-size: 0.84rem; color: #b45309; font-weight: bold; }
 
-  /* オープニング・リース級キラキラ演出 */
+   /* オープニング・リース級キラキラ演出 */
   .xmas-overlay {
     position: fixed; inset: 0; z-index: 9999;
     background: radial-gradient(circle at center, rgba(30, 27, 75, 0.78) 0%, rgba(15, 23, 42, 0.88) 100%);
@@ -170,8 +170,8 @@
     animation: subFadeIn 0.6s ease 0.7s forwards;
   }
   .ov-particle {
-    position: absolute; top: -30px; z-index: 1; pointer-events: none;
-    animation: ovFall linear infinite, ovTwinkle 0.8s ease-in-out infinite alternate;
+    position: absolute; top: -40px; z-index: 1; pointer-events: none;
+    animation: ovFall linear infinite;
   }
   @keyframes dropAndBounce {
     0%   { opacity: 0; transform: translateY(-60vh) scale(0.65); }
@@ -198,15 +198,14 @@
     }
   }
   @keyframes ovFall {
-    to { transform: translateY(110vh) rotate(540deg); }
-  }
-  @keyframes ovTwinkle {
-    0% { opacity: 0.4; transform: scale(0.8); }
-    100% { opacity: 1; transform: scale(1.25); }
+    0%   { transform: translateY(-20px) rotate(0deg) scale(0.85); opacity: 0; }
+    15%  { opacity: 1; }
+    50%  { opacity: 0.7; transform: translateY(50vh) rotate(270deg) scale(1.15); }
+    85%  { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(540deg) scale(0.9); opacity: 0; }
   }
   @keyframes subFadeIn { to { opacity: 1; } }
   @keyframes overlayFadeOut { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-
 
 </style>
 </head>
@@ -485,28 +484,28 @@
   }
   renderExpenses();
 
-  // 4. 豪華キラキラ背景（常時38個）
+  // 4. キラキラ背景（元の控えめな20個）
   const bg = document.getElementById('bg');
-  const ic = ['❄️', '✨', '✦', '⋆', '✧', '🎄', '⭐'];
-  const cl = ['#fda4af', '#fcd34d', '#f59e0b', '#fb7185', '#bae6fd', '#86efac'];
-  for (let i = 0; i < 38; i++) {
+  const ic = ['❄️', '✨', '✦', '⋆', '✧'];
+  const cl = ['#fda4af', '#fcd34d', '#f59e0b', '#fb7185', '#bae6fd'];
+  for (let i = 0; i < 20; i++) {
     const el = document.createElement('div');
     el.className = 'particle';
     el.textContent = ic[i % ic.length];
     el.style.left = Math.random() * 100 + 'vw';
-    el.style.fontSize = (Math.random() * 12 + 10) + 'px';
+    el.style.fontSize = (Math.random() * 10 + 10) + 'px';
     el.style.color = cl[i % cl.length];
-    el.style.animationDuration = (Math.random() * 7 + 5) + 's';
-    el.style.animationDelay = (Math.random() * 5) + 's';
+    el.style.animationDuration = (Math.random() * 8 + 7) + 's';
+    el.style.animationDelay = (Math.random() * 6) + 's';
     bg.appendChild(el);
   }
 
-  // 5. オープニング画面専用の大量キラキラシャワー（45個）
+  // 5. オープニング画面専用の大量キラキラシャワー（55個）
   const ov = document.getElementById('xmas-overlay');
   if (ov) {
     const ovIcons = ['✨', '❄️', '⭐', '✦', '✧', '🎄', '🔔'];
     const ovColors = ['#fef08a', '#ffffff', '#fda4af', '#86efac', '#fcd34d'];
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 55; i++) {
       const p = document.createElement('div');
       p.className = 'ov-particle';
       p.textContent = ovIcons[i % ovIcons.length];
@@ -514,14 +513,15 @@
       p.style.fontSize = (Math.random() * 14 + 12) + 'px';
       p.style.color = ovColors[i % ovColors.length];
       p.style.textShadow = '0 0 8px rgba(253, 224, 71, 0.9)';
-      p.style.animationDuration = (Math.random() * 2.2 + 1.8) + 's, ' + (Math.random() * 0.6 + 0.4) + 's';
-      p.style.animationDelay = (Math.random() * 1.2) + 's';
+      p.style.animationDuration = (Math.random() * 1.8 + 1.4) + 's';
+      p.style.animationDelay = (Math.random() * 1.5) + 's';
       ov.appendChild(p);
     }
     setTimeout(() => {
       ov.style.display = 'none';
     }, 4000);
   }
+
  
 </script>
 </body>
