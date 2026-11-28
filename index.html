@@ -617,9 +617,27 @@
     </div>
   </div>
 
-     </div><!-- /panel-plan ここまでしおり本編 -->
+  <div class="sec-title"><span>💰 デートお会計・割り勘メモ</span></div>
+  <div class="card">
+    <div class="calc-form">
+      <div class="calc-row">
+        <input type="text" id="exp-name" class="calc-input" placeholder="項目（例：ランチ、グリューワイン）">
+      </div>
+      <div class="calc-row">
+        <input type="number" id="exp-amount" class="calc-input" placeholder="金額（円）">
+                <select id="exp-payer" class="calc-input" style="max-width:115px;">
+          <option value="mayu">まゆ払</option>
+          <option value="takehiro">たけひろ払</option>
+        </select>
+        <button class="calc-btn" onclick="addExpense()">追加</button>
+      </div>
+    </div>
+    <div class="calc-result" id="calc-summary">合計 0円（まだ入力はありません）</div>
+    <ul class="exp-list" id="exp-list"></ul>
+    <p class="note">※入力した金額はブラウザに自動保存されます</p>
+  </div>
 
-  <!-- タブ②：フォトミッション（チェキアルバム） -->
+     <!-- タブ②：フォトミッション（チェキアルバム） -->
   <div class="tab-panel" id="panel-photo">
     <div class="cheki-board">
       <div class="cheki-deco-top">🎄✨ ❄️ MEMORIES ALBUM ❄️ ✨🎄</div>
@@ -708,27 +726,7 @@
     </div>
     <input type="file" id="photo-file-input" accept="image/*" style="display:none;">
   </div>
-
-  <div class="sec-title"><span>💰 デートお会計・割り勘メモ</span></div>
-  <div class="card">
-    <div class="calc-form">
-      <div class="calc-row">
-        <input type="text" id="exp-name" class="calc-input" placeholder="項目（例：ランチ、グリューワイン）">
-      </div>
-      <div class="calc-row">
-        <input type="number" id="exp-amount" class="calc-input" placeholder="金額（円）">
-                <select id="exp-payer" class="calc-input" style="max-width:115px;">
-          <option value="mayu">まゆ払</option>
-          <option value="takehiro">たけひろ払</option>
-        </select>
-        <button class="calc-btn" onclick="addExpense()">追加</button>
-      </div>
-    </div>
-    <div class="calc-result" id="calc-summary">合計 0円（まだ入力はありません）</div>
-    <ul class="exp-list" id="exp-list"></ul>
-    <p class="note">※入力した金額はブラウザに自動保存されます</p>
-  </div>
-
+   
   <footer>✨ Merry Christmas & Have a wonderful date! ✨</footer>
 </div>
 
