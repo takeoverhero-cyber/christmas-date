@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>12.5 Christmas Date 🎄✨</title>
-<script src="https://jsdelivr.net"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -293,16 +292,73 @@
   </div>
 
   <div class="sec-title">
+  <div class="sec-title">
     <span>🗺️ 本日のデートマップ</span>
     <span class="sec-sub">ピンをタップで詳細</span>
   </div>
   <div class="card" style="padding:12px;">
     <div style="display:flex; gap:6px; margin-bottom:8px;">
-      <button onclick="focusMap('all')" style="flex:1; padding:5px; border:none; border-radius:8px; background:#ffe4e6; color:#e11d48; font-weight:bold; font-size:0.75rem; cursor:pointer;">全体を見る</button>
-      <button onclick="focusMap('ginza')" style="flex:1; padding:5px; border:none; border-radius:8px; background:#fef3c7; color:#b45309; font-weight:bold; font-size:0.75rem; cursor:pointer;">銀座エリア</button>
-      <button onclick="focusMap('shiba')" style="flex:1; padding:5px; border:none; border-radius:8px; background:#dcfce7; color:#15803d; font-weight:bold; font-size:0.75rem; cursor:pointer;">芝公園・イルミ</button>
+      <button onclick="zoomSvgMap('all')" style="flex:1; padding:6px; border:none; border-radius:8px; background:#ffe4e6; color:#e11d48; font-weight:bold; font-size:0.75rem; cursor:pointer;">全体を見る</button>
+      <button onclick="zoomSvgMap('ginza')" style="flex:1; padding:6px; border:none; border-radius:8px; background:#fef3c7; color:#b45309; font-weight:bold; font-size:0.75rem; cursor:pointer;">銀座エリア</button>
+      <button onclick="zoomSvgMap('shiba')" style="flex:1; padding:6px; border:none; border-radius:8px; background:#dcfce7; color:#15803d; font-weight:bold; font-size:0.75rem; cursor:pointer;">芝公園・イルミ</button>
     </div>
-    <div id="date-map" style="height:260px; width:100%; border-radius:14px; z-index:1;"></div>
+    <div style="border-radius:14px; overflow:hidden; border:1px solid #f1e8e8; background:#f8fafc;">
+      <svg id="custom-date-map" viewBox="0 0 400 280" width="100%" style="display:block; transition:all 0.3s ease;">
+        <!-- 背景（街・海・緑地） -->
+        <rect width="400" height="280" fill="#fdfbf7"/>
+        <!-- 東京湾・運河 -->
+        <path d="M 330 0 L 400 0 L 400 280 L 260 280 Q 300 180 330 0 Z" fill="#e0f2fe"/>
+        <!-- 日比谷公園・皇居の緑 -->
+        <rect x="130" y="10" width="75" height="55" rx="12" fill="#dcfce7"/>
+        <text x="167" y="42" font-size="10" fill="#15803d" text-anchor="middle" font-weight="bold">日比谷公園</text>
+        <!-- 芝公園の緑 -->
+        <ellipse cx="145" cy="215" rx="48" ry="38" fill="#dcfce7"/>
+        <text x="145" y="242" font-size="10" fill="#15803d" text-anchor="middle" font-weight="bold">芝公園</text>
+
+        <!-- 道路・鉄道イメージライン -->
+        <line x1="255" y1="0" x2="210" y2="280" stroke="#e2e8f0" stroke-width="8"/>
+        <text x="242" y="25" font-size="9" fill="#94a3b8" transform="rotate(9, 242, 25)">銀座中央通り</text>
+        <path d="M 190 40 L 175 180 L 165 280" fill="none" stroke="#93c5fd" stroke-width="3" stroke-dasharray="4 3"/>
+        <text x="182" y="135" font-size="9" fill="#3b82f6">都営三田線（2分）</text>
+
+        <!-- 移動ルート（ピンクの点線） -->
+        <path d="M 255 68 L 258 95 L 155 195 L 122 175 L 82 152" fill="none" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 5"/>
+
+        <!-- 各スポットのピン（タップ可能） -->
+        <g style="cursor:pointer" onclick="showPinInfo('12:00 RIGOLETTO KITCHEN 銀座', '🍕 銀座8-2-1 ニッタビルB1F（ランチ予約）')">
+          <circle cx="255" cy="68" r="16" fill="#fff" stroke="#e11d48" stroke-width="2.5"/>
+          <text x="255" y="74" font-size="16" text-anchor="middle">🍕</text>
+          <text x="280" y="65" font-size="10" font-weight="bold" fill="#1e293b">12:00 ランチ</text>
+        </g>
+
+        <g style="cursor:pointer" onclick="showPinInfo('14:30 ゆう工房 東京銀座教室', '👜 銀座8-4-25 もりくま11ビル2F（革小物体験）')">
+          <circle cx="258" cy="105" r="16" fill="#fff" stroke="#e11d48" stroke-width="2.5"/>
+          <text x="258" y="111" font-size="16" text-anchor="middle">👜</text>
+          <text x="282" y="112" font-size="10" font-weight="bold" fill="#1e293b">14:30 ゆう工房</text>
+        </g>
+
+        <g style="cursor:pointer" onclick="showPinInfo('16:30 東京クリスマスマーケット2026', '🎄 都立芝公園4号地（御成門駅すぐ）')">
+          <circle cx="155" cy="195" r="17" fill="#fff" stroke="#e11d48" stroke-width="2.5"/>
+          <text x="155" y="201" font-size="17" text-anchor="middle">🎄</text>
+          <text x="178" y="200" font-size="10" font-weight="bold" fill="#e11d48">16:30 マーケット</text>
+        </g>
+
+        <g style="cursor:pointer" onclick="showPinInfo('18:15 東京タワー ウィンターファンタジー', '🗼 芝公園から徒歩約5分！巨大ツリー＆夜景')">
+          <circle cx="118" cy="172" r="16" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+          <text x="118" y="178" font-size="16" text-anchor="middle">🗼</text>
+          <text x="72" y="196" font-size="10" font-weight="bold" fill="#1e293b">18:15 タワー</text>
+        </g>
+
+        <g style="cursor:pointer" onclick="showPinInfo('18:45 麻布台ヒルズ クリスマスヒルズ', '✨ タワーから徒歩約8分！大人イルミ＆カフェ')">
+          <circle cx="78" cy="145" r="16" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+          <text x="78" y="151" font-size="16" text-anchor="middle">✨</text>
+          <text x="22" y="130" font-size="10" font-weight="bold" fill="#1e293b">18:45 麻布台ヒルズ</text>
+        </g>
+      </svg>
+    </div>
+    <div id="map-info-bar" style="margin-top:8px; padding:8px 12px; background:#fff1f2; border-radius:10px; font-size:0.8rem; color:#9f1239; text-align:center; font-weight:bold;">
+      👆 地図上の絵文字ピンをタップすると詳細が出ます
+    </div>
   </div>
 
   <div class="sec-title">
@@ -684,37 +740,16 @@
   })();
 
 </script>
-<script src="https://unpkg.com"></script>
 <script>
-  const spots = [
-    { name: '12:00 RIGOLETTO KITCHEN 銀座', icon: '🍕', lat: 35.6693, lng: 139.7595 },
-    { name: '14:30 ゆう工房 東京銀座教室', icon: '👜', lat: 35.6686, lng: 139.7599 },
-    { name: '16:30 芝公園クリスマスマーケット', icon: '🎄', lat: 35.6562, lng: 139.7495 },
-    { name: '18:15 東京タワー ウィンターファンタジー', icon: '🗼', lat: 35.6586, lng: 139.7454 },
-    { name: '18:45 麻布台ヒルズ クリスマスヒルズ', icon: '✨', lat: 35.6607, lng: 139.7418 }
-  ];
-  const map = L.map('date-map', { scrollWheelZoom: false }).setView([35.6635, 139.7515], 14);
-  L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap'
-  }).addTo(map);
-
-  const latlngs = [];
-  spots.forEach(s => {
-    latlngs.push([s.lat, s.lng]);
-    const customIcon = L.divIcon({
-      html: `<div style="font-size:20px; background:#fff; border:2px solid #e11d48; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,0.2);">${s.icon}</div>`,
-      className: '',
-      iconSize:,
-      iconAnchor: [17, 17]
-    });
-    L.marker([s.lat, s.lng], { icon: customIcon }).addTo(map).bindPopup(`<strong>${s.name}</strong>`);
-  });
-  L.polyline(latlngs, { color: '#e11d48', weight: 3, dashArray: '6, 8', opacity: 0.7 }).addTo(map);
-
-  function focusMap(area) {
-    if (area === 'ginza') map.setView([35.6689, 139.7597], 16);
-    else if (area === 'shiba') map.setView([35.6585, 139.7455], 15);
-    else map.setView([35.6635, 139.7515], 14);
+  function zoomSvgMap(area) {
+    const svg = document.getElementById('custom-date-map');
+    if (area === 'ginza') svg.setAttribute('viewBox', '160 20 200 130');
+    else if (area === 'shiba') svg.setAttribute('viewBox', '10 105 230 155');
+    else svg.setAttribute('viewBox', '0 0 400 280');
+  }
+  function showPinInfo(title, desc) {
+    const bar = document.getElementById('map-info-bar');
+    bar.innerHTML = `<strong>${title}</strong><br><span style="font-weight:normal; font-size:0.76rem;">${desc}</span>`;
   }
 </script>
 </body>
