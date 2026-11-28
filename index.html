@@ -684,7 +684,7 @@
   })();
 
 </script>
- <script src="https://unpkg.com"></script>
+<script src="https://unpkg.com"></script>
 <script>
   const spots = [
     { name: '12:00 RIGOLETTO KITCHEN 銀座', icon: '🍕', lat: 35.6693, lng: 139.7595 },
@@ -702,8 +702,10 @@
   spots.forEach(s => {
     latlngs.push([s.lat, s.lng]);
     const customIcon = L.divIcon({
-      html: `<div style="font-size:22px; background:#fff; border:2px solid #e11d48; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,0.2);">${s.icon}</div>`,
-      className: '', iconSize:, iconAnchor: [17, 17]
+      html: `<div style="font-size:20px; background:#fff; border:2px solid #e11d48; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,0.2);">${s.icon}</div>`,
+      className: '',
+      iconSize:,
+      iconAnchor: [17, 17]
     });
     L.marker([s.lat, s.lng], { icon: customIcon }).addTo(map).bindPopup(`<strong>${s.name}</strong>`);
   });
