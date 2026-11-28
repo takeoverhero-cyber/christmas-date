@@ -200,6 +200,121 @@
   @keyframes subFadeIn { to { opacity: 1; } }
   @keyframes overlayFadeOut { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 
+   /* タブ切り替えボタン */
+  .tab-bar {
+    display: flex; gap: 8px; margin-bottom: 18px;
+    background: #fff; padding: 6px; border-radius: 999px;
+    border: 1.5px solid #fecdd3; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08);
+  }
+  .tab-btn {
+    flex: 1; padding: 10px 8px; border: none; border-radius: 999px;
+    font-size: 0.86rem; font-weight: bold; cursor: pointer;
+    background: transparent; color: #64748b; transition: all 0.25s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #e11d48, #f43f5e);
+    color: #fff; box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* フォトミッション・麻ひも＆木の洗濯バサミチェキボード */
+  .cheki-board {
+    position: relative;
+    background: linear-gradient(180deg, #fff8f6 0%, #fef3c7 100%);
+    border: 2px solid #fde68a; border-radius: 22px;
+    padding: 18px 12px 24px; margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(180, 83, 9, 0.08); overflow: hidden;
+  }
+  .cheki-deco-top {
+    text-align: center; font-size: 0.85rem; letter-spacing: 0.15em;
+    color: #15803d; margin-bottom: 10px; font-weight: bold;
+  }
+  .mission-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px; font-size: 0.84rem; font-weight: bold; color: #e11d48; padding: 0 4px;
+  }
+  .progress-bar {
+    width: 100%; height: 8px; background: #ffe4e6; border-radius: 999px;
+    overflow: hidden; margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #fb7185, #e11d48, #f59e0b);
+    transition: width 0.4s ease;
+  }
+  /* 2列×3段の麻ひも吊り下げレイアウト */
+  .cheki-row {
+    position: relative;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    padding-top: 16px; margin-bottom: 22px;
+  }
+  .cheki-row::before {
+    content: ""; position: absolute; top: 8px; left: -12px; right: -12px; height: 3px;
+    background: repeating-linear-gradient(90deg, #b45309 0, #d97706 6px, #92400e 12px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15); z-index: 1;
+  }
+  .cheki-wrap {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .cheki-wrap:nth-child(odd) .cheki-card { transform: rotate(-2.2deg); }
+  .cheki-wrap:nth-child(even) .cheki-card { transform: rotate(2.2deg); }
+
+  /* 木の洗濯バサミ */
+  .wood-clip {
+    width: 14px; height: 28px;
+    background: linear-gradient(90deg, #d97706 0%, #f59e0b 45%, #b45309 100%);
+    border: 1px solid #78350f; border-radius: 3px;
+    margin-bottom: -10px; z-index: 4; position: relative;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.25);
+  }
+  .wood-clip::after {
+    content: ""; position: absolute; top: 12px; left: -1px; right: -1px; height: 3px;
+    background: #94a3b8; /* バネの金具 */
+  }
+
+  /* チェキ風フレーム */
+  .cheki-card {
+    width: 100%; background: #ffffff;
+    padding: 8px 8px 12px; border-radius: 4px;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+    border: 1px solid #f1f5f9; cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .cheki-card:active { transform: scale(0.97) !important; }
+  .cheki-photo-box {
+    position: relative; width: 100%; aspect-ratio: 1 / 1;
+    background: #f8fafc; border: 1.5px dashed #cbd5e1;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    overflow: hidden; text-align: center; padding: 6px;
+  }
+  .cheki-photo-box.has-photo { border: none; background: #000; }
+  .cheki-photo-box img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .cheki-placeholder { font-size: 0.68rem; color: #64748b; line-height: 1.3; }
+  .cheki-placeholder span { display: block; font-size: 1.3rem; margin-bottom: 3px; }
+  /* 手書き風タイトル余白 */
+  .cheki-caption {
+    margin-top: 8px; text-align: center;
+    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", cursive, sans-serif;
+    font-size: 0.78rem; font-weight: bold; color: #334155;
+    letter-spacing: 0.03em;
+  }
+  .cheki-del {
+    position: absolute; top: 4px; right: 4px; z-index: 5;
+    background: rgba(15, 23, 42, 0.65); color: #fff; border: none;
+    border-radius: 50%; width: 22px; height: 22px; font-size: 0.7rem;
+    cursor: pointer; display: none;
+  }
+  .cheki-photo-box.has-photo .cheki-del { display: block; }
+  .complete-banner {
+    display: none; margin-top: 10px; padding: 12px; border-radius: 14px;
+    background: linear-gradient(90deg, #fef3c7, #ffe4e6); border: 1.5px solid #fcd34d;
+    text-align: center; font-size: 0.84rem; font-weight: bold; color: #b45309;
+  }
+
 </style>
 </head>
 <body>
@@ -280,6 +395,15 @@
     <div class="cd-label" id="cd-label">🎄 クリスマスデート出発まであと…</div>
     <div class="cd-timer" id="cd-timer">計算中...</div>
   </div>
+
+   <!-- タブ切り替えボタン -->
+  <div class="tab-bar">
+    <button class="tab-btn active" id="btn-tab-plan" onclick="switchTab('plan')">📅 しおり・予定</button>
+    <button class="tab-btn" id="btn-tab-photo" onclick="switchTab('photo')">📸 フォトミッション</button>
+  </div>
+
+  <!-- タブ①：しおり本編 -->
+  <div class="tab-panel active" id="panel-plan">
 
   <div class="sec-title"><span>✅ 事前予約・持ち物チェック</span></div>
   <div class="card" id="checklist">
@@ -491,6 +615,98 @@
         </div>
       </details>
     </div>
+  </div>
+
+     </div><!-- /panel-plan ここまでしおり本編 -->
+
+  <!-- タブ②：フォトミッション（チェキアルバム） -->
+  <div class="tab-panel" id="panel-photo">
+    <div class="cheki-board">
+      <div class="cheki-deco-top">🎄✨ ❄️ MEMORIES ALBUM ❄️ ✨🎄</div>
+      <div class="mission-header">
+        <span>📸 チェキをタップして写真を追加</span>
+        <span id="mission-count">達成度 0 / 6</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="mission-progress"></div></div>
+
+      <!-- 1段目の麻ひも（m1・m2） -->
+      <div class="cheki-row">
+        <div class="cheki-wrap">
+          <div class="wood-clip"></div>
+          <div class="cheki-card" onclick="pickPhoto('m1')">
+            <div class="cheki-photo-box" id="box-m1">
+              <div class="cheki-placeholder"><span>🚆</span>集合でも移動中でもOK！出発感のある1枚</div>
+              <button class="cheki-del" onclick="removePhoto(event, 'm1')">✕</button>
+            </div>
+            <div class="cheki-caption">1. 出発の合図 ✎</div>
+          </div>
+        </div>
+        <div class="cheki-wrap">
+          <div class="wood-clip"></div>
+          <div class="cheki-card" onclick="pickPhoto('m2')">
+            <div class="cheki-photo-box" id="box-m2">
+              <div class="cheki-placeholder"><span>🍕</span>リゴレットの窯焼きピザで乾杯ショット</div>
+              <button class="cheki-del" onclick="removePhoto(event, 'm2')">✕</button>
+            </div>
+            <div class="cheki-caption">2. 銀座ランチ乾杯 ✎</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2段目の麻ひも（m3・m4） -->
+      <div class="cheki-row">
+        <div class="cheki-wrap">
+          <div class="wood-clip"></div>
+          <div class="cheki-card" onclick="pickPhoto('m3')">
+            <div class="cheki-photo-box" id="box-m3">
+              <div class="cheki-placeholder"><span>👜</span>ゆう工房で作った革小物を並べて手元ショット</div>
+              <button class="cheki-del" onclick="removePhoto(event, 'm3')">✕</button>
+            </div>
+            <div class="cheki-caption">3. お揃い革小物 ✎</div>
+          </div>
+        </div>
+        <div class="cheki-wrap">
+          <div class="wood-clip"></div>
+          <div class="cheki-card" onclick="pickPhoto('m4')">
+            <div class="cheki-photo-box" id="box-m4">
+              <div class="cheki-placeholder"><span>🎄</span>限定マグ＆クリスマスピラミッド背景で乾杯</div>
+              <button class="cheki-del" onclick="removePhoto(event, 'm4')">✕</button>
+            </div>
+            <div class="cheki-caption">4. 限定マグで乾杯 ✎</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3段目の麻ひも（m5・m6） -->
+      <div class="cheki-row" style="margin-bottom:8px;">
+        <div class="cheki-wrap">
+          <div class="wood-clip"></div>
+          <div class="cheki-card" onclick="pickPhoto('m5')">
+            <div class="cheki-photo-box" id="box-m5">
+              <div class="cheki-placeholder"><span>🗼</span>ツリー越しに真下からタワーを入れて2ショット</div>
+              <button class="cheki-del" onclick="removePhoto(event, 'm5')">✕</button>
+            </div>
+            <div class="cheki-caption">5. 東京タワー見上げ ✎</div>
+          </div>
+        </div>
+        <div class="cheki-wrap">
+          <div class="wood-clip"></div>
+          <div class="cheki-card" onclick="pickPhoto('m6')">
+            <div class="cheki-photo-box" id="box-m6">
+              <div class="cheki-placeholder"><span>✨</span>麻布台ヒルズの光の森でロマンチック2ショット</div>
+              <button class="cheki-del" onclick="removePhoto(event, 'm6')">✕</button>
+            </div>
+            <div class="cheki-caption">6. 麻布台ヒルズ夜景 ✎</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="complete-banner" id="mission-complete">
+        🎉 CONGRATULATIONS! チェキ6枚コンプリート！最高の思い出完成！ 🎉
+      </div>
+      <p class="note" style="text-align:center; margin-top:10px;">※写真は自動リサイズされてこのスマホに保存されます</p>
+    </div>
+    <input type="file" id="photo-file-input" accept="image/*" style="display:none;">
   </div>
 
   <div class="sec-title"><span>💰 デートお会計・割り勘メモ</span></div>
@@ -750,6 +966,110 @@
     const bar = document.getElementById('map-info-bar');
     bar.innerHTML = `<strong>${title}</strong><br><span style="font-weight:normal; font-size:0.76rem;">${desc}</span>`;
   }
+ 
+  // タブ切り替え機能
+  function switchTab(tab) {
+    document.getElementById('panel-plan').classList.toggle('active', tab === 'plan');
+    document.getElementById('panel-photo').classList.toggle('active', tab === 'photo');
+    document.getElementById('btn-tab-plan').classList.toggle('active', tab === 'plan');
+    document.getElementById('btn-tab-photo').classList.toggle('active', tab === 'photo');
+  }
+
+  // チェキ風フォトミッション（画像自動圧縮＆保存）
+  let currentMissionId = null;
+  const missionIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
+  const placeholders = {
+    m1: '<span>🚆</span>集合でも移動中でもOK！出発感のある1枚',
+    m2: '<span>🍕</span>リゴレットの窯焼きピザで乾杯ショット',
+    m3: '<span>👜</span>ゆう工房で作った革小物を並べて手元ショット',
+    m4: '<span>🎄</span>限定マグ＆クリスマスピラミッド背景で乾杯',
+    m5: '<span>🗼</span>ツリー越しに真下からタワーを入れて2ショット',
+    m6: '<span>✨</span>麻布台ヒルズの光の森でロマンチック2ショット'
+  };
+
+  function pickPhoto(mid) {
+    currentMissionId = mid;
+    const input = document.getElementById('photo-file-input');
+    input.value = '';
+    input.click();
+  }
+
+  document.getElementById('photo-file-input').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file || !currentMissionId) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        // 容量オーバーを防ぐため正方形にトリミング＆420pxに自動リサイズ圧縮
+        const canvas = document.createElement('canvas');
+        const size = 420;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        try {
+          localStorage.setItem('xmas_cheki_' + currentMissionId, dataUrl);
+          renderCheki(true);
+        } catch (err) {
+          alert('スマホの保存容量がいっぱいのため保存できませんでした。');
+        }
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function removePhoto(event, mid) {
+    event.stopPropagation();
+    localStorage.removeItem('xmas_cheki_' + mid);
+    renderCheki(false);
+  }
+
+  function renderCheki(justAdded) {
+    let count = 0;
+    missionIds.forEach(mid => {
+      const box = document.getElementById('box-' + mid);
+      const saved = localStorage.getItem('xmas_cheki_' + mid);
+      if (saved) {
+        count++;
+        box.classList.add('has-photo');
+        box.innerHTML = `<img src="${saved}" alt="${mid}"><button class="cheki-del" onclick="removePhoto(event, '${mid}')">✕</button>`;
+      } else {
+        box.classList.remove('has-photo');
+        box.innerHTML = `<div class="cheki-placeholder">${placeholders[mid]}</div><button class="cheki-del" onclick="removePhoto(event, '${mid}')">✕</button>`;
+      }
+    });
+    document.getElementById('mission-count').textContent = `達成度 ${count} / 6`;
+    document.getElementById('mission-progress').style.width = `${(count / 6) * 100}%`;
+    const banner = document.getElementById('mission-complete');
+    if (count === 6) {
+      banner.style.display = 'block';
+      if (justAdded) launchConfetti();
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  function launchConfetti() {
+    const bgEl = document.getElementById('bg');
+    const emojis = ['💖', '✨', '🎄', '🎉', '⭐'];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = emojis[i % emojis.length];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = (Math.random() * 12 + 14) + 'px';
+      p.style.animationDuration = (Math.random() * 2.5 + 2) + 's';
+      bgEl.appendChild(p);
+      setTimeout(() => p.remove(), 4500);
+    }
+  }
+  renderCheki(false); 
 </script>
 </body>
 </html>
