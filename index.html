@@ -1141,6 +1141,109 @@
         box.classList.add('has-photo');
         box.innerHTML = `<img src="${saved}" alt="${mid}">`;
       } else {
+<script>
+  // マップ拡大・ピン詳細
+  function zoomSvgMap(area) {
+    const svg = document.getElementById('custom-date-map');
+    if (area === 'ginza') svg.setAttribute('viewBox', '160 20 200 130');
+    else if (area === 'shiba') svg.setAttribute('viewBox', '10 105 230 155');
+    else svg.setAttribute('viewBox', '0 0 400 280');
+  }
+  function showPinInfo(title, desc) {
+    const bar = document.getElementById('map-info-bar');
+    bar.innerHTML = `<strong>${title}</strong><br><span style="font-weight:normal; font-size:0.76rem;">${desc}</span>`;
+  }
+
+  // タブ切り替え機能
+  function switchTab(tab) {
+    const plan = document.getElementById('panel-plan');
+    const photo = document.getElementById('panel-photo');
+    if (plan && photo && plan.contains(photo)) {
+      plan.parentNode.insertBefore(photo, plan.nextSibling);
+    }
+    plan.classList.toggle('active', tab === 'plan');
+    photo.classList.toggle('active', tab === 'photo');
+    document.getElementById('btn-tab-plan').classList.toggle('active', tab === 'plan');
+    document.getElementById('btn-tab-photo').classList.toggle('active', tab === 'photo');
+  }
+
+  // チェキ風フォトミッション（確認ポップアップ付き）
+  let currentMissionId = null;
+  let deleteTargetId = null;
+  const missionIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
+  const placeholders = {
+    m1: '<span>🚆</span>集合でも移動中でもOK！出発感のある1枚',
+    m2: '<span>🍕</span>リゴレットの窯焼きピザで乾杯ショット',
+    m3: '<span>👜</span>ゆう工房で作った革小物を並べて手元ショット',
+    m4: '<span>🎄</span>限定マグ＆クリスマスピラミッド背景で乾杯',
+    m5: '<span>🗼</span>ツリー越しに真下からタワーを入れて2ショット',
+    m6: '<span>✨</span>麻布台ヒルズの光の森でロマンチック2ショット'
+  };
+
+  function pickPhoto(mid) {
+    if (localStorage.getItem('xmas_cheki_' + mid)) {
+      deleteTargetId = mid;
+      document.getElementById('confirm-modal').style.display = 'flex';
+      return;
+    }
+    currentMissionId = mid;
+    const input = document.getElementById('photo-file-input');
+    input.value = '';
+    input.click();
+  }
+
+  function closeConfirmModal() {
+    document.getElementById('confirm-modal').style.display = 'none';
+    deleteTargetId = null;
+  }
+
+  function confirmDeletePhoto() {
+    if (deleteTargetId) {
+      localStorage.removeItem('xmas_cheki_' + deleteTargetId);
+      renderCheki(false);
+    }
+    closeConfirmModal();
+  }
+
+  document.getElementById('photo-file-input').addEventListener('change', function(e) {
+    const file = e.target.files.item(0);
+    if (!file || !currentMissionId) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const size = 420;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        try {
+          localStorage.setItem('xmas_cheki_' + currentMissionId, dataUrl);
+          renderCheki(true);
+        } catch (err) {
+          alert('スマホの保存容量がいっぱいのため保存できませんでした。');
+        }
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function renderCheki(justAdded) {
+    let count = 0;
+    missionIds.forEach(mid => {
+      const box = document.getElementById('box-' + mid);
+      const saved = localStorage.getItem('xmas_cheki_' + mid);
+      if (saved) {
+        count++;
+        box.classList.add('has-photo');
+        box.innerHTML = `<img src="${saved}" alt="${mid}">`;
+      } else {
         box.classList.remove('has-photo');
         box.innerHTML = `<div class="cheki-placeholder">${placeholders[mid]}</div>`;
       }
@@ -1170,7 +1273,8 @@
       setTimeout(() => p.remove(), 4500);
     }
   }
-  renderCheki(false); 
+  renderCheki(false);
 </script>
+
 </body>
 </html>
