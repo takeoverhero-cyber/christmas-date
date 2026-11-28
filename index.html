@@ -1154,17 +1154,25 @@
     bar.innerHTML = `<strong>${title}</strong><br><span style="font-weight:normal; font-size:0.76rem;">${desc}</span>`;
   }
 
-  // タブ切り替え機能
+  // タブ切り替え機能（強制表示切替つき）
   function switchTab(tab) {
     const plan = document.getElementById('panel-plan');
     const photo = document.getElementById('panel-photo');
     if (plan && photo && plan.contains(photo)) {
       plan.parentNode.insertBefore(photo, plan.nextSibling);
     }
-    plan.classList.toggle('active', tab === 'plan');
-    photo.classList.toggle('active', tab === 'photo');
-    document.getElementById('btn-tab-plan').classList.toggle('active', tab === 'plan');
-    document.getElementById('btn-tab-photo').classList.toggle('active', tab === 'photo');
+    if (plan) {
+      plan.classList.toggle('active', tab === 'plan');
+      plan.style.display = (tab === 'plan') ? 'block' : 'none';
+    }
+    if (photo) {
+      photo.classList.toggle('active', tab === 'photo');
+      photo.style.display = (tab === 'photo') ? 'block' : 'none';
+    }
+    const btnPlan = document.getElementById('btn-tab-plan');
+    const btnPhoto = document.getElementById('btn-tab-photo');
+    if (btnPlan) btnPlan.classList.toggle('active', tab === 'plan');
+    if (btnPhoto) btnPhoto.classList.toggle('active', tab === 'photo');
   }
 
   // チェキ風フォトミッション（確認ポップアップ付き）
