@@ -328,6 +328,33 @@
     text-align: center; font-size: 0.84rem; font-weight: bold; color: #b45309;
   }
 
+   /* 隠れサンタミニゲーム */
+  .santa-game-card {
+    background: #fff; border: 2px solid #fecdd3; border-radius: 22px;
+    padding: 16px 14px; margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(225, 29, 72, 0.08);
+  }
+  .sg-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; font-weight: bold; font-size: 0.88rem; color: #e11d48;
+  }
+  .sg-status {
+    background: #fff1f2; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem;
+  }
+  .sg-board {
+    position: relative; width: 100%; border-radius: 16px; overflow: hidden;
+    border: 2px solid #fde68a; background: #0f172a; touch-action: manipulation;
+  }
+  .sg-clear-banner {
+    display: none; margin-top: 10px; padding: 10px; border-radius: 12px;
+    background: linear-gradient(90deg, #fef3c7, #ffe4e6); border: 1.5px solid #f59e0b;
+    text-align: center; font-size: 0.84rem; font-weight: bold; color: #b45309;
+  }
+  .sg-reset-btn {
+    margin-top: 8px; padding: 5px 14px; border: none; border-radius: 999px;
+    background: #e11d48; color: #fff; font-size: 0.76rem; font-weight: bold; cursor: pointer;
+  }
+ 
 </style>
 </head>
 <body>
@@ -649,6 +676,105 @@
     <p class="note">※入力した金額はブラウザに自動保存されます</p>
   </div>
 </div>
+
+   <div class="sec-title">
+    <span>🎮 移動中の暇つぶしミニゲーム</span>
+    <span class="sec-sub">タップで探そう！</span>
+  </div>
+  <div class="santa-game-card">
+    <div class="sg-top">
+      <span>🎅 隠れサンタを3人さがせ！</span>
+      <span class="sg-status" id="sg-count">発見 0 / 3</span>
+    </div>
+    <div class="sg-board">
+      <svg viewBox="0 0 400 300" width="100%" style="display:block;">
+        <!-- 夜空と雪地面 -->
+        <rect width="400" height="300" fill="#1e293b"/>
+        <circle cx="50" cy="35" r="18" fill="#fef08a" opacity="0.9"/>
+        <path d="M 0 210 Q 120 190 250 215 T 400 205 L 400 300 L 0 300 Z" fill="#f8fafc"/>
+        <path d="M 0 245 Q 180 230 400 250 L 400 300 L 0 300 Z" fill="#e2e8f0"/>
+
+        <!-- 赤い屋根の家と煙突 -->
+        <rect x="275" y="135" width="85" height="75" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+        <rect x="330" y="100" width="18" height="35" fill="#991b1b"/>
+        <polygon points="265,138 317,92 370,138" fill="#dc2626"/>
+        <rect x="292" y="160" width="22" height="22" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+        <!-- 赤いポスト -->
+        <rect x="242" y="182" width="14" height="28" rx="4" fill="#ef4444"/>
+        <rect x="246" y="210" width="6" height="16" fill="#991b1b"/>
+        <!-- プレゼントの山 -->
+        <rect x="115" y="225" width="26" height="22" fill="#ef4444"/>
+        <line x1="128" y1="225" x2="128" y2="247" stroke="#fde047" stroke-width="3"/>
+        <rect x="145" y="232" width="22" height="18" fill="#22c55e"/>
+        <line x1="156" y1="232" x2="156" y2="250" stroke="#ef4444" stroke-width="3"/>
+
+        <!-- 隠れサンタ①：煙突からひょっこり覗くサンタ -->
+        <g id="santa-1" style="cursor:pointer;" onclick="foundSanta(1)">
+          <circle cx="339" cy="92" r="7" fill="#fed7aa"/>
+          <polygon points="332,88 339,74 346,88" fill="#ef4444"/>
+          <circle cx="339" cy="73" r="2.5" fill="#fff"/>
+          <circle cx="337" cy="91" r="1" fill="#000"/>
+          <circle cx="341" cy="91" r="1" fill="#000"/>
+          <ellipse cx="339" cy="96" rx="6" ry="3.5" fill="#fff"/>
+          <circle cx="339" cy="88" r="22" fill="transparent"/>
+          <circle id="mark-1" cx="339" cy="88" r="18" fill="none" stroke="#ef4444" stroke-width="3.5" opacity="0"/>
+        </g>
+
+        <!-- 大きなクリスマスツリー -->
+        <polygon points="75,70 30,145 120,145" fill="#15803d"/>
+        <polygon points="75,110 22,190 128,190" fill="#166534"/>
+        <polygon points="75,150 15,235 135,235" fill="#14532d"/>
+        <rect x="65" y="235" width="20" height="22" fill="#78350f"/>
+        <text x="75" y="72" font-size="18" text-anchor="middle">⭐</text>
+        <circle cx="62" cy="130" r="4.5" fill="#ef4444"/>
+        <circle cx="90" cy="168" r="4.5" fill="#ef4444"/>
+        <circle cx="50" cy="205" r="4.5" fill="#ef4444"/>
+        <circle cx="102" cy="215" r="4.5" fill="#fde047"/>
+
+        <!-- 隠れサンタ②：ツリーの左の葉陰に隠れているサンタ -->
+        <g id="santa-2" style="cursor:pointer;" onclick="foundSanta(2)">
+          <rect x="20" y="168" width="14" height="14" rx="4" fill="#ef4444"/>
+          <circle cx="27" cy="162" r="6.5" fill="#fed7aa"/>
+          <polygon points="20,158 27,145 34,158" fill="#ef4444"/>
+          <circle cx="27" cy="144" r="2.2" fill="#fff"/>
+          <ellipse cx="27" cy="166" rx="5.5" ry="3.5" fill="#fff"/>
+          <circle cx="27" cy="162" r="22" fill="transparent"/>
+          <circle id="mark-2" cx="27" cy="162" r="18" fill="none" stroke="#ef4444" stroke-width="3.5" opacity="0"/>
+        </g>
+
+        <!-- 雪だるま -->
+        <circle cx="205" cy="228" r="22" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <circle cx="205" cy="195" r="15" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="193" y="172" width="24" height="10" fill="#dc2626"/>
+        <rect x="188" y="180" width="34" height="3" fill="#dc2626"/>
+        <circle cx="200" cy="193" r="1.8" fill="#1e293b"/>
+        <circle cx="210" cy="193" r="1.8" fill="#1e293b"/>
+        <polygon points="205,196 216,198 205,200" fill="#f97316"/>
+
+        <!-- 隠れサンタ③：雪の丘の陰から顔を出すミニサンタ -->
+        <g id="santa-3" style="cursor:pointer;" onclick="foundSanta(3)">
+          <circle cx="176" cy="264" r="6.5" fill="#fed7aa"/>
+          <polygon points="169,260 176,247 183,260" fill="#ef4444"/>
+          <circle cx="176" cy="246" r="2.2" fill="#fff"/>
+          <ellipse cx="176" cy="268" rx="5.5" ry="3.5" fill="#fff"/>
+          <circle cx="176" cy="260" r="22" fill="transparent"/>
+          <circle id="mark-3" cx="176" cy="260" r="18" fill="none" stroke="#ef4444" stroke-width="3.5" opacity="0"/>
+        </g>
+
+        <!-- 舞う雪の装飾 -->
+        <circle cx="110" cy="45" r="2" fill="#fff" opacity="0.7"/>
+        <circle cx="165" cy="80" r="2.5" fill="#fff" opacity="0.8"/>
+        <circle cx="230" cy="50" r="2" fill="#fff" opacity="0.6"/>
+        <circle cx="370" cy="60" r="2.5" fill="#fff" opacity="0.7"/>
+        <circle cx="25" cy="100" r="2" fill="#fff" opacity="0.8"/>
+      </svg>
+    </div>
+    <div class="sg-clear-banner" id="sg-clear">
+      <div id="sg-clear-msg">🎉 3人のサンタを全員発見！おめでとう！ 🎉</div>
+      <button class="sg-reset-btn" onclick="resetSantaGame()">🔄 もう1回あそぶ</button>
+    </div>
+  </div>
+
 
    <!-- タブ②：フォトミッション（チェキアルバム） -->
   <div class="tab-panel" id="panel-photo">
@@ -1096,6 +1222,38 @@
     }
   }
   renderCheki(false); 
+
+  // 隠れサンタミニゲーム
+  let foundSet = new Set();
+  let sgStartTime = null;
+
+  function foundSanta(id) {
+    if (foundSet.has(id)) return;
+    if (foundSet.size === 0) sgStartTime = performance.now();
+    foundSet.add(id);
+    const mark = document.getElementById('mark-' + id);
+    if (mark) mark.setAttribute('opacity', '1');
+    document.getElementById('sg-count').textContent = `発見 ${foundSet.size} / 3`;
+
+    if (foundSet.size === 3) {
+      const sec = ((performance.now() - sgStartTime) / 1000).toFixed(1);
+      document.getElementById('sg-clear-msg').textContent = `🎉 全員発見！クリアタイム：${sec}秒！ 🎉`;
+      document.getElementById('sg-clear').style.display = 'block';
+      if (typeof launchConfetti === 'function') launchConfetti();
+    }
+  }
+
+  function resetSantaGame() {
+    foundSet.clear();
+    sgStartTime = null;
+    for (let id = 1; id <= 3; id++) {
+      const m = document.getElementById('mark-' + id);
+      if (m) m.setAttribute('opacity', '0');
+    }
+    document.getElementById('sg-count').textContent = '発見 0 / 3';
+    document.getElementById('sg-clear').style.display = 'none';
+  }
+
 </script>
 
  <style>
