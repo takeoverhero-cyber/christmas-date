@@ -1097,5 +1097,72 @@
   }
   renderCheki(false); 
 </script>
+
+ <style>
+  /* バツ印を非表示にする */
+  .cheki-del { display: none !important; }
+  /* 削除確認ポップアップ */
+  .confirm-overlay {
+    position: fixed; inset: 0; z-index: 9998;
+    background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(3px);
+    display: none; justify-content: center; align-items: center; padding: 20px;
+  }
+  .confirm-box {
+    background: #fff; border: 2px solid #fecdd3; border-radius: 22px;
+    padding: 22px 20px; width: 100%; max-width: 310px; text-align: center;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+  }
+  .confirm-title { font-size: 0.96rem; font-weight: bold; color: #1e293b; margin-bottom: 6px; }
+  .confirm-desc { font-size: 0.78rem; color: #64748b; margin-bottom: 18px; }
+  .confirm-btns { display: flex; gap: 10px; }
+  .btn-no {
+    flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 999px;
+    background: #f8fafc; color: #475569; font-weight: bold; font-size: 0.85rem; cursor: pointer;
+  }
+  .btn-yes {
+    flex: 1; padding: 10px; border: none; border-radius: 999px;
+    background: #e11d48; color: #fff; font-weight: bold; font-size: 0.85rem; cursor: pointer;
+  }
+</style>
+
+<div class="confirm-overlay" id="confirm-modal" onclick="closeConfirmModal()">
+  <div class="confirm-box" onclick="event.stopPropagation()">
+    <div style="font-size:1.8rem; margin-bottom:6px;">🗑️</div>
+    <div class="confirm-title">この写真を削除しますか？</div>
+    <div class="confirm-desc">削除すると別の写真を選び直せます</div>
+    <div class="confirm-btns">
+      <button class="btn-no" onclick="closeConfirmModal()">いいえ</button>
+      <button class="btn-yes" onclick="confirmDeletePhoto()">はい</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let deleteTargetId = null;
+  const origPickPhoto = window.pickPhoto;
+
+  window.pickPhoto = function(mid) {
+    if (localStorage.getItem('xmas_cheki_' + mid)) {
+      deleteTargetId = mid;
+      document.getElementById('confirm-modal').style.display = 'flex';
+      return;
+    }
+    if (typeof origPickPhoto === 'function') origPickPhoto(mid);
+  };
+
+  window.closeConfirmModal = function() {
+    document.getElementById('confirm-modal').style.display = 'none';
+    deleteTargetId = null;
+  };
+
+  window.confirmDeletePhoto = function() {
+    if (deleteTargetId) {
+      localStorage.removeItem('xmas_cheki_' + deleteTargetId);
+      if (typeof renderCheki === 'function') renderCheki(false);
+    }
+    closeConfirmModal();
+  };
+</script>
+
 </body>
 </html>
