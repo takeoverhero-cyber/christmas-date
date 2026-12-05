@@ -875,6 +875,27 @@
       <div class="complete-banner" id="mission-complete">
         🎉 CONGRATULATIONS! チェキ6枚コンプリート！最高の思い出完成！ 🎉
       </div>
+      <!-- 6枚コンプリート時専用・別枠のサプライズ封筒 -->
+      <div id="mission-secret-wrap" style="display:none; margin-top:18px; text-align:center;">
+        <details>
+          <summary class="secret-env">
+            <div style="font-size:2.6rem; line-height:1; filter:drop-shadow(0 4px 10px rgba(225,29,72,0.28));">💌</div>
+            <div style="font-size:0.76rem; color:#e11d48; font-weight:bold; margin-top:4px; background:#fff; padding:4px 14px; border-radius:999px; border:1.5px solid #fecdd3;">
+              🎉 コンプリート特典！Tap to open ✨
+            </div>
+          </summary>
+          <div class="secret-letter" style="margin-top:12px; background:#fff; border:1.5px solid #fecdd3; border-radius:18px; padding:18px 16px; box-shadow:0 6px 18px rgba(225,29,72,0.12); font-size:0.84rem; color:#334155; line-height:1.8; font-weight:normal;">
+            <div style="text-align:left; font-weight:bold; color:#e11d48; margin-bottom:6px;">まゆへ</div>
+            6つのミッション全部クリアおめでとう！<br>
+            そして今日は1日一緒に出かけてくれて本当にありがとう！<br>
+            レザーのキーホルダーも、クリスマスマーケットも、イルミネーションも、<br>
+            まゆと過ごせて最高のクリスマスになったよ🎄✨<br>
+            これからもたくさん思い出作ろうね！
+            <div style="text-align:right; font-weight:bold; color:#64748b; margin-top:8px;">たけひろより</div>
+          </div>
+        </details>
+      </div>
+
       <p class="note" style="text-align:center; margin-top:10px;">※写真は自動リサイズされてこのスマホに保存されます</p>
     </div>
     <input type="file" id="photo-file-input" accept="image/*" style="display:none;">
@@ -1236,12 +1257,15 @@
     });
     document.getElementById('mission-count').textContent = `達成度 ${count} / 6`;
     document.getElementById('mission-progress').style.width = `${(count / 6) * 100}%`;
-    const banner = document.getElementById('mission-complete');
+        const banner = document.getElementById('mission-complete');
+    const missionSecret = document.getElementById('mission-secret-wrap');
     if (count === 6) {
       banner.style.display = 'block';
+      if (missionSecret) missionSecret.style.display = 'block';
       if (justAdded) launchConfetti();
     } else {
       banner.style.display = 'none';
+      if (missionSecret) missionSecret.style.display = 'none';
     }
   }
 
