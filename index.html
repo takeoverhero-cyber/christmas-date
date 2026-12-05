@@ -880,18 +880,41 @@
     <input type="file" id="photo-file-input" accept="image/*" style="display:none;">
   </div>
 
-  <footer style="margin-top:32px;">
-    <details style="background:#fff; border:1.5px solid #fecdd3; border-radius:18px; padding:14px 16px; box-shadow:0 4px 14px rgba(225,29,72,0.08); cursor:pointer;">
-      <summary style="list-style:none; font-size:0.86rem; color:#e11d48; font-weight:bold;">
-        💌 Tap for a Secret Message... ✨
+  <style>
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes openLetter {
+      from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .secret-env {
+      display: inline-block;
+      animation: floatEnvelope 2.4s ease-in-out infinite;
+      cursor: pointer;
+      list-style: none;
+    }
+    .secret-env::-webkit-details-marker { display: none; }
+    details[open] .secret-env { animation: none; }
+    details[open] .secret-letter { animation: openLetter 0.4s ease forwards; }
+  </style>
+
+  <footer style="margin-top:34px; text-align:center;">
+    <details>
+      <summary class="secret-env">
+        <div style="font-size:2.4rem; line-height:1; filter:drop-shadow(0 4px 8px rgba(225,29,72,0.22));">💌</div>
+        <div style="font-size:0.74rem; color:#e11d48; font-weight:bold; margin-top:4px; background:#fff1f2; padding:3px 12px; border-radius:999px; border:1px solid #fecdd3;">
+          Tap to open ✨
+        </div>
       </summary>
-      <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #fecdd3; font-size:0.83rem; color:#334155; line-height:1.7; font-weight:normal;">
-        まゆへ<br>
+      <div class="secret-letter" style="margin-top:12px; background:#fff; border:1.5px solid #fecdd3; border-radius:18px; padding:18px 16px; box-shadow:0 6px 18px rgba(225,29,72,0.1); font-size:0.83rem; color:#334155; line-height:1.8; font-weight:normal;">
+        <div style="text-align:left; font-weight:bold; color:#e11d48; margin-bottom:6px;">まゆへ</div>
         今日は一緒に出かけてくれてありがとう！<br>
         銀座もクリスマスマーケットもイルミネーションも、<br>
         なにより一緒にいられる事がたのしみです<br>
-        最高に楽しい1日にしようね🎄✨<br>
-        たけひろより
+        最高に楽しい1日にしようね🎄✨
+        <div style="text-align:right; font-weight:bold; color:#64748b; margin-top:8px;">たけひろより</div>
       </div>
     </details>
   </footer>
